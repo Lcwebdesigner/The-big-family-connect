@@ -10,7 +10,7 @@ export default function Header() {
           <summary className="flex cursor-pointer list-none items-center gap-2 p-2 font-semibold"><Menu size={20} aria-hidden />Menu</summary>
           <nav className="absolute right-0 z-10 w-56 rounded-lg border border-forest/15 bg-paper p-2 shadow-lg">
             {Object.entries(pages).map(([slug, p]) => (
-              <a key={slug} href={`/${slug}`} className="block rounded px-3 py-2 hover:bg-forest/10">{p.title}</a>
+              <a key={slug} href={`/The-big-family-connect/${slug}/`} className="block rounded px-3 py-2 hover:bg-forest/10">{p.title}</a>
             ))}
           </nav>
         </details>
