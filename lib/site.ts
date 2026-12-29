@@ -7,7 +7,6 @@ export const pages: Record<string, { title: string; body: string[] }> = {
   impact: { title: "Our impact", body: ["We will publish figures only after they have been verified."] },
   leadership: { title: "Our leadership", body: ["A committee of five: Chairperson, Vice-Chairperson, Secretary, Organizing Secretary and Treasurer.", "Names will be added with each officer's consent."] },
   news: { title: "News and stories", body: ["No stories have been published yet."] },
-  membership: { title: "Membership", body: ["Membership is open to Kenyan citizens aged 18 and above.", "The one-time registration fee is KSh 100 and is non-refundable.", "Other contributions are being confirmed by leadership.", "Online registration is not open yet."] },
+  membership: { title: "Membership", body: ["Membership is open to Kenyan citizens aged 18 and above.", "The one-time registration fee is KSh 100 and is non-refundable.", "Other contributions are being confirmed by leadership.", "Register through the menu."] },
   contact: { title: "Contact us", body: ["Official contact details will be added here."] },
-  login: { title: "Member login", body: ["Member accounts are not open yet."] },
 };
