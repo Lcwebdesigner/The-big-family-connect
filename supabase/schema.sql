@@ -100,3 +100,4 @@ end $$;
 -- Remove personal details already left in auth metadata
 update auth.users set raw_user_meta_data = raw_user_meta_data - array['full_name','phone','national_id','dob','location','kin_name','kin_phone','consent']
 where raw_user_meta_data ?| array['full_name','national_id','dob'];
+grant select on public.members to authenticated;
