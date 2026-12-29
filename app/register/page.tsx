@@ -21,7 +21,6 @@ export default function Register() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-md space-y-4 px-5 py-10">
       <h1 className="text-3xl font-extrabold text-forest">Register</h1>
-      <p>Test version: use made-up details only.</p>
       {inputs.map(([n, l, t]) => (<label key={n} className="block">{l}<input name={n} type={t} required minLength={n === "password" ? 8 : undefined} className={field} /></label>))}
       <label className="flex gap-3"><input type="checkbox" name="agree" required /><span>I am a Kenyan citizen, accept the constitution and objectives, have read the <a href="/The-big-family-connect/privacy/" target="_blank" className="underline">privacy notice</a>, and consent to the CBO storing these details for membership.</span></label>
       <button disabled={busy} className={button}>Register</button>
