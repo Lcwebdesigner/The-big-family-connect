@@ -15,7 +15,8 @@ export default function Login() {
       <h1 className="text-3xl font-extrabold text-forest">Log in</h1>
       <label className="block">Email<input name="email" type="email" required className={field} /></label>
       <label className="block">Password<input name="password" type="password" required className={field} /></label>
-      <button className={button}>Log in</button><p role="status">{msg}</p>
+      <button className={button}>Log in</button>
+      <a href="/The-big-family-connect/forgot/" className="block underline">Forgot your password?</a><p role="status">{msg}</p>
     </form>
   );
 }
