@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useContent, useOfficial } from "@/lib/content";
+import Latest from "@/components/Latest";
 import type { Block } from "@/lib/site";
 const text = (body: string[]) => body.map((t, i) => <span key={i} className="block">{t}</span>);
 export default function HomeView({ initial }: { initial: Record<string, Block> }) {
@@ -24,6 +25,7 @@ export default function HomeView({ initial }: { initial: Record<string, Block> }
         ))}
         <p className="mt-6">{text(c["home-note"].body)}</p>
       </section>
+      <Latest />
       <section className="mx-auto grid max-w-5xl gap-8 px-5 pb-16 sm:grid-cols-2">
         {["home-projects", "home-impact", "home-stories", "home-partners"].map((k) => (
           <div key={k} className="border-l-4 border-orange pl-4"><h2 className="text-xl font-bold">{c[k].title}</h2><p>{text(c[k].body)}</p></div>

@@ -24,3 +24,6 @@ Visitors see changes at once. Search engines get them after the next build (dail
 
 ## Short address
 Run the "Deploy to InfinityFree" workflow by hand once the FTP secrets are set.
+
+## Photos, videos and events
+Run `supabase/media.sql` after `content.sql`. Files up to 50 MB; use a YouTube link for longer videos.

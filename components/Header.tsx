@@ -13,7 +13,7 @@ export default function Header() {
           <summary className="flex cursor-pointer list-none items-center gap-2 p-2 font-semibold"><Menu size={20} aria-hidden />Menu</summary>
           <nav className="absolute right-0 z-10 w-56 rounded-lg border border-forest/15 bg-paper p-2 shadow-lg">
             {[["register","Register"],["login","Log in"],["dashboard","My account"]].map(([s, t]) => (<a key={s} href={`${process.env.NEXT_PUBLIC_BASE_PATH}/${s}/`} className="block rounded px-3 py-2 font-bold hover:bg-forest/10">{t}</a>))}
-            {official && <Link href="/admin" className="block rounded px-3 py-2 font-bold hover:bg-forest/10">Admin dashboard</Link>}
+            {official && <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/admin/`} className="block rounded px-3 py-2 font-bold hover:bg-forest/10">Admin dashboard</a>}
             {Object.keys(pages).map((slug) => (
               <a key={slug} href={`${process.env.NEXT_PUBLIC_BASE_PATH}/${slug}/`} className="block rounded px-3 py-2 hover:bg-forest/10">{content[slug].title}</a>
             ))}

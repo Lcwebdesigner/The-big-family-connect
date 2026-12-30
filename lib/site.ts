@@ -6,7 +6,8 @@ export const pages: Record<string, { title: string; body: string[] }> = {
   projects: { title: "Our projects", body: ["Verified project information will be published here."] },
   impact: { title: "Our impact", body: ["We will publish figures only after they have been verified."] },
   leadership: { title: "Our leadership", body: ["A committee of five: Chairperson, Vice-Chairperson, Secretary, Organizing Secretary and Treasurer.", "Names will be added with each officer's consent."] },
-  news: { title: "News and stories", body: ["No stories have been published yet."] },
+  news: { title: "News and stories", body: ["News and stories from our community."] },
+  events: { title: "Events", body: ["Meetings and activities of our organisation."] },
   membership: { title: "Membership", body: ["Membership is open to Kenyan citizens aged 18 and above.", "The one-time registration fee is KSh 100 and is non-refundable.", "Other contributions are being confirmed by leadership.", "Register through the menu."] },
   privacy: { title: "Privacy notice", body: [
     "When you register we collect your name, email, phone number, National ID number, date of birth, where you live, and your next of kin's name and phone number.",
@@ -34,4 +35,5 @@ export const home: Record<string, Block> = {
 export const defaults: Record<string, Block> = { ...home, ...pages };
 
 export const siteUrl = process.env.SITE_URL || "https://lcwebdesigner.github.io/The-big-family-connect";
-export type Post = { id: number; kind: string; title: string; body: string; created_at: string };
+export type Post = { id: number; kind: string; title: string; body: string; media_url: string | null; created_at: string };
+export type EventItem = { id: number; title: string; location: string; body: string; starts_at: string; media_url: string | null };

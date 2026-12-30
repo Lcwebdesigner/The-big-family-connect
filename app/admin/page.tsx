@@ -1,40 +1,44 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import { supabase, field, button } from "@/lib/supabase";
-type Row = { user_id: string; full_name: string; member_no: string; phone: string; national_id: string; dob: string; fee_verified_at: string | null };
-export default function Admin() {
-  const [rows, setRows] = useState<Row[]>([]); const [ok, setOk] = useState<boolean | null>(null); const [msg, setMsg] = useState(""); const [loaded, setLoaded] = useState(false);
+import MemberDetails, { columns, type Member } from "@/components/MemberDetails";
+import { fetchEvents, fetchPosts, isUpcoming } from "@/lib/feed";
+export default function Applications() {
+  const [rows, setRows] = useState<Member[]>([]); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
+  const [stats, setStats] = useState<[string, number | string][]>([]);
   const load = useCallback(async () => {
-    const allowed = (await supabase.rpc("is_official")).data === true; setOk(allowed);
-    if (!allowed) return;
-    const { data, error } = await supabase.from("members").select("user_id,full_name,member_no,phone,national_id,dob,fee_verified_at").eq("status", "pending").order("consented_at");
-    if (error) setMsg("Could not load applications. Refresh to try again."); else setRows(data);
-    setLoaded(!error);
+    const { data, error } = await supabase.from("members").select(columns).order("consented_at");
+    if (error) return setMsg("Could not load applications. Refresh to try again.");
+    const all = data as unknown as Member[];
+    setRows(all.filter((m) => m.status === "pending"));
+    const [posts, events] = await Promise.all([fetchPosts(), fetchEvents()]);
+    setStats([["Waiting", all.filter((m) => m.status === "pending").length], ["Approved members", all.filter((m) => m.status === "approved").length], ["Upcoming events", events ? events.filter(isUpcoming).length : "–"], ["News and stories", posts ? posts.length : "–"]]);
   }, []);
   useEffect(() => { load(); }, [load]);
-  async function run(fn: string, args: object) {
-    const { error } = await supabase.rpc(fn, args); setMsg(error ? error.message : "Saved."); load();
+  async function run(fn: string, args: object, done: string) {
+    setBusy(true);
+    const { error } = await supabase.rpc(fn, args); setMsg(error ? error.message : done); setBusy(false); load();
   }
-  if (!ok) return <p className="min-h-[60vh] p-8">{ok === null ? "Checking access…" : "Officials only. Log in with an official account."}</p>;
   return (
-    <div className="mx-auto min-h-[60vh] max-w-xl space-y-6 px-5 py-10">
+    <>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stats.map(([label, n]) => (<div key={label} className="rounded-lg border border-forest/15 bg-white p-4"><p className="text-3xl font-extrabold text-forest">{n}</p><p className="text-sm">{label}</p></div>))}
+      </div>
       <h1 className="text-3xl font-extrabold text-forest">Pending applications</h1>
-      <Link href="/admin/pages" className={button + " inline-block"}>Edit website pages</Link>{" "}
-      <Link href="/admin/news" className={button + " inline-block"}>News and stories</Link><p role="status">{msg}</p>
-      {loaded && rows.length === 0 && <p>No applications are waiting.</p>}
+      <p role="status" className="font-bold">{msg}</p>
+      {stats.length > 0 && rows.length === 0 && <p>No applications are waiting.</p>}
       {rows.map((r) => (
-        <div key={r.user_id} className="space-y-3 border-b border-forest/20 pb-5">
-          <p><b>{r.full_name}</b><br />{r.member_no}, {r.phone}<br />ID {r.national_id}, born {r.dob}</p>
-          {r.fee_verified_at ? <p>KSh 100 fee verified.</p> : (
-            <form onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); run("verify_fee", { target: r.user_id, method: f.get("method"), reference: f.get("ref") }); }}>
-              <select name="method" className={field}><option value="cash">Cash</option><option value="bank">Bank deposit</option></select>
-              <input name="ref" required placeholder="Receipt or slip number" className={field} />
-              <button className={button + " mt-2"}>Verify KSh 100 fee</button>
+        <div key={r.user_id} className="space-y-3 rounded-lg border border-forest/15 bg-white p-4">
+          <MemberDetails m={r} />
+          {r.fee_verified_at ? <p className="font-bold text-forest">KSh 100 fee verified.</p> : (
+            <form onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); run("verify_fee", { target: r.user_id, method: f.get("method"), reference: f.get("ref") }, "Fee verified."); }}>
+              <select name="method" aria-label="Payment method" className={field}><option value="cash">Cash</option><option value="bank">Bank deposit</option></select>
+              <input name="ref" required placeholder="Receipt or slip number" aria-label="Receipt or slip number" className={field} />
+              <button disabled={busy} className={button + " mt-2"}>Verify KSh 100 fee</button>
             </form>)}
-          <button disabled={!r.fee_verified_at} className={button} onClick={() => run("decide", { target: r.user_id, approve: true })}>Approve</button>{" "}
-          <button className="p-3 font-bold underline" onClick={() => { if (window.confirm(`Reject ${r.full_name}? This cannot be undone.`)) run("decide", { target: r.user_id, approve: false }); }}>Reject</button>
+          <button disabled={!r.fee_verified_at || busy} className={button} onClick={() => run("decide", { target: r.user_id, approve: true }, `${r.full_name} approved.`)}>Approve</button>{" "}
+          <button className="p-3 font-bold underline" onClick={() => { if (window.confirm(`Reject ${r.full_name}? This cannot be undone.`)) run("decide", { target: r.user_id, approve: false }, `${r.full_name} rejected.`); }}>Reject</button>
         </div>))}
-    </div>
+    </>
   );
 }

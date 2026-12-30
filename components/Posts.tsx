@@ -1,19 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import Media from "@/components/Media";
+import { day, fetchPosts } from "@/lib/feed";
 import type { Post } from "@/lib/site";
 export default function Posts({ initial }: { initial: Post[] }) {
   const [posts, setPosts] = useState(initial);
-  useEffect(() => {
-    supabase.from("posts").select("id,kind,title,body,created_at").order("created_at", { ascending: false })
-      .then(({ data }) => { if (data) setPosts(data as Post[]); });
-  }, []);
+  useEffect(() => { fetchPosts().then((p) => { if (p) setPosts(p); }); }, []);
+  if (!posts.length) return <p className="mt-8">No news has been published yet.</p>;
   return (
     <>
       {posts.map((p) => (
         <section key={p.id} className="mt-10 border-t border-forest/15 pt-6">
+          <p className="text-sm font-bold text-forest">{p.kind} · {day(p.created_at)}</p>
           <h2 className="text-2xl font-bold">{p.title}</h2>
-          <p className="text-sm">{p.kind}, {p.created_at.slice(0, 10)}</p>
+          <Media url={p.media_url} title={p.title} />
           <p className="mt-3 whitespace-pre-line text-lg">{p.body}</p>
         </section>
       ))}

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageContent from "@/components/PageContent";
 import Posts from "@/components/Posts";
-import { savedContent, savedPosts } from "@/lib/saved";
+import Events from "@/components/Events";
+import { savedContent, savedEvents, savedPosts } from "@/lib/saved";
 import { name, pages, siteUrl } from "@/lib/site";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -21,6 +22,7 @@ export default async function Page({ params }: Props) {
   return (
     <PageContent slug={slug} initial={await savedContent()}>
       {slug === "news" && <Posts initial={await savedPosts()} />}
+      {slug === "events" && <Events initial={await savedEvents()} />}
     </PageContent>
   );
 }
