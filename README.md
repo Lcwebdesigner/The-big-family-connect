@@ -17,3 +17,10 @@ The KSh 100 fee is paid by cash or bank. An official records the receipt number,
 
 ## Before real members
 Leadership approves the privacy notice and adds contact details and the constitution.
+
+## Website content
+Run `supabase/content.sql` once. Officials then edit page text, news and stories from the Admin dashboard.
+Visitors see changes at once. Search engines get them after the next build (daily, or push).
+
+## Short address
+Run the "Deploy to InfinityFree" workflow by hand once the FTP secrets are set.

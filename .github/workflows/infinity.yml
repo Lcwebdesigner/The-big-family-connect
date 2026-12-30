@@ -1,0 +1,25 @@
+name: Deploy to InfinityFree
+on:
+  workflow_dispatch:
+jobs:
+  ftp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+        env:
+          BASE_PATH: ""
+          SITE_URL: https://big-family.page.gd
+          NEXT_PUBLIC_SUPABASE_URL: https://oicfdbmfhjnnkijsvhfo.supabase.co
+          NEXT_PUBLIC_SUPABASE_KEY: sb_publishable_C7qvJw4BTqWit_qBG7MRAQ_XgqgHn3M
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpupload.net
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
+          server-dir: htdocs/

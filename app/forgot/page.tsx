@@ -6,7 +6,7 @@ export default function Forgot() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const email = String(new FormData(e.currentTarget).get("email"));
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/The-big-family-connect/reset/` });
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH}/reset/` });
     setMsg(error ? "Could not send the email. Please try again later." : "If that email is registered, a reset link has been sent.");
   }
   return (

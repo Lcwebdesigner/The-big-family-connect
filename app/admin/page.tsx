@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { supabase, field, button } from "@/lib/supabase";
 type Row = { user_id: string; full_name: string; member_no: string; phone: string; national_id: string; dob: string; fee_verified_at: string | null };
 export default function Admin() {
@@ -18,7 +19,9 @@ export default function Admin() {
   if (!ok) return <p className="min-h-[60vh] p-8">{ok === null ? "Checking access…" : "Officials only. Log in with an official account."}</p>;
   return (
     <div className="mx-auto min-h-[60vh] max-w-xl space-y-6 px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-forest">Pending applications</h1><p role="status">{msg}</p>
+      <h1 className="text-3xl font-extrabold text-forest">Pending applications</h1>
+      <Link href="/admin/pages" className={button + " inline-block"}>Edit website pages</Link>{" "}
+      <Link href="/admin/news" className={button + " inline-block"}>News and stories</Link><p role="status">{msg}</p>
       {loaded && rows.length === 0 && <p>No applications are waiting.</p>}
       {rows.map((r) => (
         <div key={r.user_id} className="space-y-3 border-b border-forest/20 pb-5">

@@ -18,3 +18,20 @@ export const pages: Record<string, { title: string; body: string[] }> = {
   ] },
   contact: { title: "Contact us", body: ["Official contact details will be added here."] },
 };
+
+export type Block = { title: string; body: string[] };
+export const home: Record<string, Block> = {
+  home: { title: "Enable. Empower. Educate.", body: ["The Big Family On The Move is a community based organisation in Kenya, working with youth, women and people with disabilities."] },
+  "home-enable": { title: "Enable", body: ["Business and entrepreneurship skills, and support for income-generating projects."] },
+  "home-empower": { title: "Empower", body: ["Economic and social empowerment of youth, women and people with disabilities."] },
+  "home-educate": { title: "Educate", body: ["Support for needy school children, dignity kits for girls and life skills training."] },
+  "home-note": { title: "What we work towards", body: ["We also promote community health and carry out charity work."] },
+  "home-projects": { title: "Featured projects", body: ["Verified projects will appear here."] },
+  "home-impact": { title: "Community impact", body: ["Figures will be published once verified."] },
+  "home-stories": { title: "Beneficiary stories", body: ["Stories will be shared only with consent."] },
+  "home-partners": { title: "Partners", body: ["Confirmed partners will be listed here."] },
+};
+export const defaults: Record<string, Block> = { ...home, ...pages };
+
+export const siteUrl = process.env.SITE_URL || "https://lcwebdesigner.github.io/The-big-family-connect";
+export type Post = { id: number; kind: string; title: string; body: string; created_at: string };

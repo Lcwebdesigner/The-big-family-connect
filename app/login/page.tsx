@@ -16,7 +16,7 @@ export default function Login() {
       <label className="block">Email<input name="email" type="email" required className={field} /></label>
       <label className="block">Password<input name="password" type="password" required className={field} /></label>
       <button className={button}>Log in</button>
-      <a href="/The-big-family-connect/forgot/" className="block underline">Forgot your password?</a><p role="status">{msg}</p>
+      <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/forgot/`} className="block underline">Forgot your password?</a><p role="status">{msg}</p>
     </form>
   );
 }

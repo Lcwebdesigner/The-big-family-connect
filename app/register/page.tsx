@@ -10,7 +10,7 @@ export default function Register() {
     const form = e.target as HTMLFormElement;
     const { data, error } = await supabase.auth.signUp({ email, password, options: {
       data: { ...details, consent: agree ? "yes" : "no" },
-      emailRedirectTo: `${window.location.origin}/The-big-family-connect/login/`,
+      emailRedirectTo: `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH}/login/`,
     } });
     setMsg(error ? "Registration failed. Check that you are 18 or older and not already registered." : data.session
       ? "Registered. After your fee is verified, approval may take up to 30 minutes during approval hours. Open My account to see your membership number."
@@ -22,7 +22,7 @@ export default function Register() {
     <form onSubmit={submit} className="mx-auto max-w-md space-y-4 px-5 py-10">
       <h1 className="text-3xl font-extrabold text-forest">Register</h1>
       {inputs.map(([n, l, t]) => (<label key={n} className="block">{l}<input name={n} type={t} required minLength={n === "password" ? 8 : undefined} className={field} /></label>))}
-      <label className="flex gap-3"><input type="checkbox" name="agree" required /><span>I am a Kenyan citizen, accept the constitution and objectives, have read the <a href="/The-big-family-connect/privacy/" target="_blank" className="underline">privacy notice</a>, and consent to the CBO storing these details for membership.</span></label>
+      <label className="flex gap-3"><input type="checkbox" name="agree" required /><span>I am a Kenyan citizen, accept the constitution and objectives, have read the <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/privacy/`} target="_blank" className="underline">privacy notice</a>, and consent to the CBO storing these details for membership.</span></label>
       <button disabled={busy} className={button}>Register</button>
       <p role="status">{msg}</p>
     </form>
