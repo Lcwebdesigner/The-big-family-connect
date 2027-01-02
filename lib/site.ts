@@ -30,6 +30,7 @@ export const home: Record<string, Block> = {
   "home-projects": { title: "Featured projects", body: ["Verified projects will appear here."] },
   "home-impact": { title: "Community impact", body: ["Figures will be published once verified."] },
   "home-stories": { title: "Beneficiary stories", body: ["Stories will be shared only with consent."] },
+  "pay-fee": { title: "How to pay your registration fee", body: ["Payment instructions have not been published yet. Please wait for them before sending any money."] },
   "home-partners": { title: "Partners", body: ["Confirmed partners will be listed here."] },
 };
 export const defaults: Record<string, Block> = { ...home, ...pages };
