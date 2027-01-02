@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <footer className="bg-forest px-5 py-10 text-paper">
-          <div className="mx-auto max-w-5xl"><p className="font-bold">{name}</p><p className="mt-1">Enable, Empower, Educate.</p></div>
+          <div className="mx-auto max-w-5xl"><p className="font-bold">{name}</p><p className="mt-1">Enable, Empower, Educate.</p><a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/admin/`} className="mt-4 inline-block py-2 text-sm underline">Admin login</a></div>
         </footer>
       </body>
     </html>
